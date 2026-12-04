@@ -921,6 +921,17 @@ def run_filter(filter_id):
                      climate_df=climate_df, filter_id=filter_id,
                      regression=args.regression)
 
+        df = pd.DataFrame({
+            "date": date_lst,
+            "M": M_lst,
+            "M0": M0_lst,
+            f"M_smooth_{moving_average}": M_lst_smooth,
+            f"M0_smooth_{moving_average}": M0_lst_smooth,
+        })
+
+        nwst_group = pair.split('_')
+        df.to_csv(f"{save_path}/dvv_{nwst_group[0]}_{nwst_group[1]}_{filter_id}.csv", index=False)
+
     # ---------------- average of all pairs in this band ----------------
     if exclude_stations_file:
         with open(exclude_stations_file, "r") as f:
@@ -944,6 +955,16 @@ def run_filter(filter_id):
                      reverse_y=reverse_y, save_path=save_path,
                      climate_df=climate_df, filter_id=filter_id,
                      regression=args.regression)
+
+        df = pd.DataFrame({
+            "date": date_lst,
+            "M": M_lst,
+            "M0": M0_lst,
+            f"M_smooth_{moving_average}": M_lst_smooth,
+            f"M0_smooth_{moving_average}": M0_lst_smooth,
+        })
+
+        df.to_csv(f"{save_path}/dvv_allstations_{filter_id}.csv", index=False)
 
 
 # ========================================================
